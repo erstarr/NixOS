@@ -58,6 +58,11 @@
       }
 
       {
+        appId = "io.neovim.nvim";
+        origin = "flathub";
+      }
+
+      {
         appId = "md.obsidian.Obsidian";
         origin = "flathub";
       }
