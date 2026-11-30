@@ -1399,7 +1399,7 @@ hl.window_rule({
 hl.window_rule({
     name = "nvim floats with certain size",
     match = {
-        class = "nvim",
+        class = "io.neovim.nvim",
     },
     float = true,
     size = {1500, 1100},

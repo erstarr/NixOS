@@ -78,7 +78,7 @@ Comment[wa]=Asspougnî des fitchîs tecses
 Comment[zh_CN]=编辑文本文件
 Comment[zh_TW]=編輯文字檔
 # Edited - Start
-Exec=kitty --detach --class "nvim" --name "nvim" --config "/home/redstar/.config/NixOS_Config/dotfiles/neovim/kittyConfig/neovim_kitty.conf" flatpak run --branch=stable --arch=x86_64 --command=nvim-wrapper --file-forwarding io.neovim.nvim @@ %F @@
+Exec=kitty --detach --class "io.neovim.nvim" --name "nvim" --config "/home/redstar/.config/NixOS_Config/dotfiles/neovim/kittyConfig/neovim_kitty.conf" flatpak run --branch=stable --arch=x86_64 --command=nvim-wrapper --file-forwarding io.neovim.nvim @@ %F @@
 Terminal=false
 # Edited - End
 Type=Application
