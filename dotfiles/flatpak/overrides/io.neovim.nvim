@@ -2,4 +2,4 @@
 sockets=pulseaudio;!fallback-x11
 devices=shm;kvm;input;dri
 filesystems=!/tmp;!/var/tmp;xdg-config/nvim;!host
-persistent=/.ssh
+persistent=.ssh
