@@ -1395,6 +1395,15 @@ hl.window_rule({
     size = {950, 500},
 })
 
+-- nvim
+hl.window_rule({
+    name = "nvim floats with certain size",
+    match = {
+        class = "nvim",
+    },
+    float = true,
+    size = {1500, 1100},
+})
 
 -- clipse
 hl.window_rule({
