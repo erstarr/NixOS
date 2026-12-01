@@ -97,7 +97,6 @@ in
                   # lsattr /.swapvol/swapfile to check
                   "swap" = {
                     mountpoint = "/.swapvol";
-                    swap.swapfile.size = if vmMode then "8G" else "32G";
                   };
                 };
               };

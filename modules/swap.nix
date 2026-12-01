@@ -1,7 +1,29 @@
 {
+  lib,
+  vmMode,
+  ...
+}:
 
-  # Swap file set in disko flake
+{
 
+  # Swap partition set in disko flake
+  # Swap file created here
+  swapDevices = [
+    {
+      device = "/.swapvol/swapfile";
+      # 8 GiB and 64Gib
+      size = if vmMode then 8*1024 else 64*1024;
+      # IMPORTANT: this will break hibernate
+      discardPolicy = "once";
+
+    }
+  ];
+
+
+
+  #ZRam - Not using it --- Don't use with zswap in any case
+  zramSwap.enable = false;
+  
   # ZSwap
 
   boot.zswap = {
