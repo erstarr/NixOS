@@ -6,10 +6,10 @@
 --   failed (error message)           -> ignored   (v:errmsg is set by every error, also under :silent!)
 --
 -- VERSION-WATCH convention: see the header of showcmd_v2.lua (same folder). Blocks tagged `VERSION-WATCH[n]` depend on exact
--- upstream behavior of Neovim; n = row number in GUIDE.md "## 8. Hand-copied / version-dependent items". After ANY Neovim /
--- LazyVim / plugin update re-check every tagged block against the NEW upstream source/docs (additions, removals and
--- modifications), never from memory; if a dependency no longer holds, change the code AND the GUIDE.md row.
--- Rows 6, 18, 19 have no version dependency (design choices): untagged. Checked against Neovim v0.12.6.
+-- upstream behavior of Neovim; n is the block ID (see that header). After ANY Neovim / LazyVim / plugin update re-check every
+-- tagged block against the NEW upstream source/docs (additions, removals and modifications), never from memory; if a
+-- dependency no longer holds, change the code AND the AIM / DEPENDS ON / CHECK text of that block.
+-- Checked against Neovim v0.12.6.
 local M = {}
 
 local last_ex = ""
