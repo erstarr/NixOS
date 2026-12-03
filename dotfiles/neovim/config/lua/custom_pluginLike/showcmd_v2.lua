@@ -9,17 +9,17 @@
 
 -- ============================================================================================================
 -- VERSION-WATCH CONVENTION (applies to all files of this feature: the block in config/options.lua,
--- custom_pluginLike/showcmd_v2.lua, custom_pluginLike/showcmd_ex.lua, plugins/lualine.lua)
+-- config/keymaps.lua, custom_pluginLike/showcmd_v2.lua, custom_pluginLike/showcmd_ex.lua, plugins/lualine.lua)
 --   Blocks tagged `VERSION-WATCH[n]` mark code whose correctness depends on the exact upstream behavior of Neovim,
---   LazyVim or a plugin (noice, lualine, nui, which-key). n = row number in GUIDE.md "## 8. Hand-copied /
---   version-dependent items". Upstream additions, removals AND modifications can silently break such code.
+--   LazyVim or a plugin (noice, lualine, nui, which-key). n is only the ID of the block: it is unique across these files
+--   (gaps mean nothing) and other comments refer to a block by it. Upstream additions, removals AND modifications can
+--   silently break such code.
 --   After ANY update of Neovim, LazyVim, noice, lualine, nui or which-key: re-check EVERY tagged block against the NEW
 --   upstream source/docs. Never confirm or "fix" a block from memory. If a dependency no longer holds, change the code
---   AND the matching row in GUIDE.md section 8.
+--   AND the AIM / DEPENDS ON / CHECK text of that block.
 --   Fields:  AIM = what the lines are for (so nobody has to guess) · DEPENDS ON = the upstream facts they assume ·
 --            CHECK = how to re-verify.
---   Rows 6, 18, 19 of GUIDE.md section 8 are design choices / have no version dependency: intentionally untagged.
---   Versions the facts below were checked against (GUIDE.md): Neovim v0.12.6, LazyVim 0fa4a84 (v16.0.2), noice 7bfd942,
+--   Versions the facts below were checked against: Neovim v0.12.6, LazyVim 0fa4a84 (v16.0.2), noice 7bfd942,
 --   lualine 221ce6b, nui 10fc361, which-key 3aab214.
 -- ============================================================================================================
 
@@ -58,7 +58,8 @@ local CMD_MODES = { n = true, v = true, V = true, ["\22"] = true, s = true, S = 
 -- VERSION-WATCH[5]  EXEC_IGNORE
 --   AIM:        hide which-key's own cancel sequence from the "→..." part; otherwise it shows as noise after the typed keys
 --               (e.g. after `d<Esc>` while which-key is active). The string is compared AFTER norm() (lower-case <C-n>).
---   DEPENDS ON: which-key's `Util.exit` (util.lua:22-23 at 3aab214) sending exactly this sequence, and norm() (row 2).
+--   DEPENDS ON: which-key's `Util.exit` (util.lua:22-23 at 3aab214) sending exactly this sequence, and norm()
+--               (VERSION-WATCH[2]).
 --   CHECK:      re-read `Util.exit` in the new which-key util.lua; test `d<Esc>` with which-key active: the box must not end in
 --               "→<C-\><C-n><Esc>".
 -- an "→..." part that is only noise (which-key cancels op-pending with <C-\><C-N><Esc>; shown here after norm())
@@ -75,7 +76,7 @@ local cur_fam = "n"        -- mode family ("n" normal/op-pending, "v" visual, "s
 
 -- VERSION-WATCH[2]  norm()
 --   AIM:        show a lone typed Ctrl-letter in lower case (`<C-w>`); every other key name stays exactly as Neovim names it, so
---               modifiers stay explicit (e.g. `<C-S-X>`) -- GUIDE.md section 9.A item 1.
+--               modifiers stay explicit (e.g. `<C-S-X>`).
 --   DEPENDS ON: vim.fn.keytrans() printing a typed Ctrl-letter in upper case (`<C-W>`) in v0.12.6.
 --   CHECK:      cases `<C-w>` and `<C-w>v`; if keytrans() output changed, adjust or remove the gsub.
 local function norm(tr) -- keytrans prints a typed Ctrl-letter in upper case; show <C-w>. <C-S-X> etc. stay as Neovim names them
@@ -96,7 +97,7 @@ local function internal(tr) return tr == "<Cmd>" or tr:find("^<t_") ~= nil end -
 --   DEPENDS ON: the module name `which-key.state` in package.loaded, and its field `state` being non-nil exactly while the
 --               capture loop runs (state.lua at 3aab214).
 --   CHECK:      re-read which-key's state.lua after an update (module name, `state` field, its lifetime); run the which-key
---               cases of GUIDE.md section 0 (`<Space>ff`) and row 8's cases.
+--               cases listed at VERSION-WATCH[8] (completed `<Space>ff`, `100gg`, `3` `<Space>` `j`).
 local function wk_active()
     local st = package.loaded["which-key.state"]
     return st ~= nil and st.state ~= nil
@@ -145,8 +146,8 @@ local function reset()
 end
 
 -- VERSION-WATCH[20]  sel_size(), render() and the ModeChanged / CursorMoved autocmds: selection size in front of the keys
---   AIM:        in Visual / Select mode show the size of the selection, like native showcmd does, as `size ⇒ keys`
---               (GUIDE.md section 9.A item 4). Outside Visual / Select mode only the keys are shown. sel_size() re-implements
+--   AIM:        in Visual / Select mode show the size of the selection, like native showcmd does, as `size ⇒ keys`.
+--               Outside Visual / Select mode only the keys are shown. sel_size() re-implements
 --               by hand how native showcmd computes that size; the autocmds redraw the statusline when the size changes
 --               without a typed key (mouse drag, mode change, cursor move).
 --   DEPENDS ON: normal.c clear_showcmd() in v0.12.6, which shows
@@ -221,11 +222,11 @@ end
 -- VERSION-WATCH[8]  replay()
 --   AIM:        which-key captures keys, then re-feeds them with nvim_feedkeys(..., "mit"), so vim.on_key sees the same typed keys
 --               twice. replay() recognises a typed key that repeats keys already in `cur` (matched by text) and swallows it, so
---               each key shows once. Without it all completed-which-key cases failed in the previous agent's ablation F.
+--               each key shows once. Without it the commands completed through which-key fail (their keys are recorded twice).
 --   DEPENDS ON: which-key's state.lua re-feeding with nvim_feedkeys(feed, "mit") including count and register (state.lua:228-239
 --               at 3aab214).
 --   CHECK:      re-read that re-feed code in the new which-key; cases `100gg`, `3` `<Space>` `j`, completed `<Space>ff`.
---               Known, unverified risk (GUIDE.md section 10): a key reader like flash.nvim's `s` (getcharstr) could have a typed
+--               Known, unverified risk: a key reader like flash.nvim's `s` (getcharstr) could have a typed
 --               char swallowed when it equals an earlier key of the command.
 -- Which-key replay swallower
 -- try to swallow `tk` as part of a which-key replay; returns true when swallowed
@@ -298,7 +299,7 @@ end, vim.api.nvim_create_namespace("showcmd_v2"))
 --   DEPENDS ON: the SafeState event firing exactly when Neovim has nothing pending (state.c, normal.c, edit.c, ex_getln.c;
 --               autocmd.txt:1032 in v0.12.6), and the which-key deferred loop in visual / operator-pending mode (see the handler).
 --   CHECK:      cases `V` then `x`, `v` `l` `d`, `c` `w` `a` `b` `Esc`; a fast burst of keys merges into one command until
---               Neovim is idle (GUIDE.md section 7, unverified [NV]).
+--               Neovim is idle (unverified [NV]).
 -- Command boundary and the getter
 local group = vim.api.nvim_create_augroup("showcmd_v2", { clear = true })
 
