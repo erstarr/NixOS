@@ -19,7 +19,7 @@ return {
         --   DEPENDS ON: LazyVim lua/lazyvim/plugins/ui.lua at 0fa4a84: lualine_x = { profiler, noice command, noice mode, dap,
         --               lazy updates, diff } (ui.lua:112-155); x[2][1] is the function defined at ui.lua line 116
         --               (debug.getinfo(fn, "S").linedefined == 116, `source` containing "lazyvim/plugins/ui.lua"). The exact format
-        --               of `source` under lazy.nvim's loader is [NV]; worst case = the WARN below fires and two boxes show.
+        --               of `source` under lazy.nvim's loader is not verified; worst case = the WARN below fires and two boxes show.
         --   CHECK:      after a LazyVim update read the lualine spec in lua/lazyvim/plugins/ui.lua: the position of the noice
         --               "command" item in lualine_x and the line where its function is defined; update the index (2), the line
         --               number (116) and the insert positions (2, 3) here. The WARN notification at startup means this check

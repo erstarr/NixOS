@@ -18,6 +18,7 @@ vim.g.clipboard = 'osc52'
 --   paste = { ["+"] = paste, ["*"] = paste },
 -- }
 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 -- show pending keys (showcmd) natively in the statusline
 -- show last run command (:myCommand)

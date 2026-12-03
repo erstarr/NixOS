@@ -157,7 +157,7 @@ end
 --                                       char; with 'selection' != exclusive the char under the cursor is included, and an end
 --                                       position on the line end, e.g. after `$`, counts as one more char and byte)
 --               'showbreak' is NOT blanked here (native blanks it for blocks): the block size may differ with 'showbreak' set
---               and wrapped lines [NV]. Also on the semantics of vim.fn.mode(), getpos("v"), virtcol({lnum, col, off}, true),
+--               and wrapped lines [not verified]. Also on the semantics of vim.fn.mode(), getpos("v"), virtcol({lnum, col, off}, true),
 --               charidx, byteidx, strchars(s, 1), foldclosed/foldclosedend, and on ModeChanged / CursorMoved / SafeState firing
 --               after the size changed.
 --   CHECK:      re-read clear_showcmd() in the new normal.c and diff it against sel_size(); then compare with native: run
@@ -299,7 +299,7 @@ end, vim.api.nvim_create_namespace("showcmd_v2"))
 --   DEPENDS ON: the SafeState event firing exactly when Neovim has nothing pending (state.c, normal.c, edit.c, ex_getln.c;
 --               autocmd.txt:1032 in v0.12.6), and the which-key deferred loop in visual / operator-pending mode (see the handler).
 --   CHECK:      cases `V` then `x`, `v` `l` `d`, `c` `w` `a` `b` `Esc`; a fast burst of keys merges into one command until
---               Neovim is idle (unverified [NV]).
+--               Neovim is idle (unverified).
 -- Command boundary and the getter
 local group = vim.api.nvim_create_augroup("showcmd_v2", { clear = true })
 
