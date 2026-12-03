@@ -6,6 +6,8 @@ NIX: In non-nix specific files, this is used to indicate that a certain change h
 
 DEPRECATED - deprecated (NixOS side) options that don't have a new strict-equivalent and, to maintain arch parity, necessitate an explanation
 
+AI SLOP - These parts are partially or entirely slopped. Get back to them and correct/fix/reimplement them at a later date.
+
 TODO - packageOrCategoryName(general,flatpak,etc...) --> action asap
 
 TODO MAINTENANCE - packageOrCategoryName(general,flatpak,etc...) --> To be done periodically or after some event
