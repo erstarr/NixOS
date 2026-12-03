@@ -11,16 +11,16 @@
 -- VERSION-WATCH CONVENTION (applies to all files of this feature: the block in config/options.lua,
 -- config/keymaps.lua, custom_pluginLike/showcmd_v2.lua, custom_pluginLike/showcmd_ex.lua, plugins/lualine.lua)
 --   Blocks tagged `VERSION-WATCH[n]` mark code whose correctness depends on the exact upstream behavior of Neovim,
---   LazyVim or a plugin (noice, lualine, nui, which-key). n is only the ID of the block: it is unique across these files
---   (gaps mean nothing) and other comments refer to a block by it. Upstream additions, removals AND modifications can
---   silently break such code.
---   After ANY update of Neovim, LazyVim, noice, lualine, nui or which-key: re-check EVERY tagged block against the NEW
+--   LazyVim, kitty or a plugin (noice, lualine, nui, which-key, lazy.nvim, snacks, grug-far). n is only the ID of the
+--   block: it is unique across these files (gaps mean nothing) and other comments refer to a block by it. Upstream
+--   additions, removals AND modifications can silently break such code.
+--   After ANY update of Neovim, LazyVim, kitty or one of those plugins: re-check EVERY tagged block against the NEW
 --   upstream source/docs. Never confirm or "fix" a block from memory. If a dependency no longer holds, change the code
 --   AND the AIM / DEPENDS ON / CHECK text of that block.
 --   Fields:  AIM = what the lines are for (so nobody has to guess) · DEPENDS ON = the upstream facts they assume ·
 --            CHECK = how to re-verify.
 --   Versions the facts below were checked against: Neovim v0.12.6, LazyVim 0fa4a84 (v16.0.2), noice 7bfd942,
---   lualine 221ce6b, nui 10fc361, which-key 3aab214.
+--   lualine 221ce6b, nui 10fc361, which-key 3aab214, lazy.nvim 85c7ff3, snacks 882c996, grug-far 91b7e58, kitty v0.51.1.
 -- ============================================================================================================
 
 local M = {}
@@ -156,8 +156,12 @@ end
 --                 charwise, 1 line:     `{chars}`, or `{chars}-{bytes}` when they differ (a composing char belongs to its base
 --                                       char; with 'selection' != exclusive the char under the cursor is included, and an end
 --                                       position on the line end, e.g. after `$`, counts as one more char and byte)
---               'showbreak' is NOT blanked here (native blanks it for blocks): the block size may differ with 'showbreak' set
---               and wrapped lines [not verified]. Also on the semantics of vim.fn.mode(), getpos("v"), virtcol({lnum, col, off}, true),
+--               'showbreak' is NOT blanked here (native blanks it for blocks): with 'showbreak' set and 'wrap' on, the box's
+--               block width is too large by the width of 'showbreak' for every screen-line break between the block's
+--               left and right edge. Tested on v0.12.6 against native: 300-char lines, sbr=">>> ", `<C-v>++$` -> native
+--               3x301, box 3x309; with 'showbreak' empty all tested block cases match (also with 'linebreak' on).
+--               No effect while 'showbreak' is empty (LazyVim 0fa4a84 does not set it).
+--               Also on the semantics of vim.fn.mode(), getpos("v"), virtcol({lnum, col, off}, true),
 --               charidx, byteidx, strchars(s, 1), foldclosed/foldclosedend, and on ModeChanged / CursorMoved / SafeState firing
 --               after the size changed.
 --   CHECK:      re-read clear_showcmd() in the new normal.c and diff it against sel_size(); then compare with native: run
@@ -298,8 +302,10 @@ end, vim.api.nvim_create_namespace("showcmd_v2"))
 --               size changed (VERSION-WATCH[20]), even if no command was in flight.
 --   DEPENDS ON: the SafeState event firing exactly when Neovim has nothing pending (state.c, normal.c, edit.c, ex_getln.c;
 --               autocmd.txt:1032 in v0.12.6), and the which-key deferred loop in visual / operator-pending mode (see the handler).
---   CHECK:      cases `V` then `x`, `v` `l` `d`, `c` `w` `a` `b` `Esc`; a fast burst of keys merges into one command until
---               Neovim is idle (unverified).
+--   CHECK:      cases `V` then `x`, `v` `l` `d`, `c` `w` `a` `b` `Esc`. Keys that arrive in one terminal read (paste, keys
+--               typed while Neovim is busy) merge into one command, because SafeState does not fire while typeahead
+--               exists. Tested on v0.12.6 with the full config: `jjkk` in one write -> box `jjkk→gjgjgkgk` (→gj/gk from
+--               LazyVim's j/k mappings); `j` and `k` sent separately -> box `k→gk`.
 -- Command boundary and the getter
 local group = vim.api.nvim_create_augroup("showcmd_v2", { clear = true })
 
