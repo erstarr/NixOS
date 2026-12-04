@@ -1,6 +1,6 @@
 
 -- nvim settings
-local settingsDir = "nvim_settings"
+local settingsDir = "settings"
 
 require (settingsDir .. "/keymaps")
 require (settingsDir .. "/clipboard")
@@ -8,7 +8,7 @@ require (settingsDir .. "/clipboard")
 
 
 -- plugins and their settings
-local pluginsDir = "nvim_plugins"
+local pluginsDir = "plugins"
 
 require (pluginsDir .. "/pluginManager")
 -- require (pluginsDir .. "/")

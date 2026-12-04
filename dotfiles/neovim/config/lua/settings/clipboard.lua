@@ -1,10 +1,13 @@
 
+-- use the clipboard, not the registers with paste/yank
+vim.opt.clipboard:append("unnamedplus")
+
+
 
 -- TODO TEMPORARY: workaround until Hyprland fix with keyboard permission -- let copy=paste go through kitty
 -- copy works, paste with `p` works only for stuff copied within neovim, ctrl shift p to paste stuff from outside,
 local osc52 = require("vim.ui.clipboard.osc52")
 vim.g.clipboard = 'osc52'
-
 
 
 -- only copy version
