@@ -16,6 +16,10 @@ in {
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotDir}/neovim/config";
 
 
+  #IMPORTANT - flatpak note: the config file permission must use `xdg-config` so it's mapped correctly from WITHIN the sandbox (to ~/.var/app/appName/config/... -- the host side mapping is ~/.config/...)
+
+
+
   # TODO MAINTENANCE - mirror the neovim lines of /var/lib/flatpak/exports/share/applications/mimeinfo.cache (copy all lines that include "nvim.desktop" as they are)
   # This is because due to a custom .desktop file I'm using for neovim, flatpak's mimeapps.cache's neovim entries are ignored (since my custom .desktop file is higher priority)
   #    I can't put this in a dir home manger runs `update-desktop-database` either since flatpak's default .desktop entries are in priority 3 dir
