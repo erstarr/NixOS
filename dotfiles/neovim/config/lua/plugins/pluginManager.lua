@@ -1,8 +1,4 @@
 
--- Using lazyvim
-
-
-
 -- lazy.nvim (https://lazy.folke.io/installation)
 
 -- Bootstrap lazy.nvim
