@@ -1,5 +1,6 @@
 
 -- use the clipboard, not the registers with paste/yank
+-- append so that yank and delete operations (but not put) will additionally copy the text into register "*"
 vim.opt.clipboard:append("unnamedplus")
 
 

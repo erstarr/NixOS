@@ -1,4 +1,8 @@
 
+-- When on the plugin scripts are loaded when starting up load-plugins.
+vim.opt.loadplugins = true
+
+
 -- lazy.nvim (https://lazy.folke.io/installation)
 
 -- Bootstrap lazy.nvim
