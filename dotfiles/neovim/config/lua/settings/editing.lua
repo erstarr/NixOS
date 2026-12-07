@@ -13,12 +13,23 @@ vim.opt.lisp = true
 -- Every wrapped line will continue visually indented (same amount of space as the beginning of that line), thus preserving horizontal blocks of text.
 vim.opt.breakindent = true
 
+-- wrap lines
+vim.opt.wrap = true
+
+-- Add showbreak char(s) on the leftmost of the wrapped line
+vim.opt.showbreak = "↪ "
+vim.opt.breakindentopt = "sbr"
+
+
 -- Copy the structure of the existing lines indent when autoindenting a new line
 -- All indents are to be whitespace, so keep false
 vim.opt.copyindent = false
 -- Use the appropriate number of spaces to insert a <Tab>.
 -- To insert a real tab when 'expandtab' is on, use CTRL-V<Tab>.
 vim.opt.expandtab = true
+
+-- All indentation is to use whitespace
+vim.opt.preserveindent = false
 
 
 -- When this option is set, as the cursor in the current window moves other cursorbound windows (windows that also have this option set) move their cursors to the corresponding line and column.
@@ -37,3 +48,5 @@ vim.opt.cursorline = true
 vim.opt.ignorecase = true
 vim.opt.infercase = true
 vim.opt.smartcase = true
+
+
