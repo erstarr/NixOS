@@ -1,4 +1,10 @@
 
+
+-- spellcheck
+vim.opt.spell = true
+vim.opt.spelllang = "en"
+
+
 -- autocomplete window as you type
 vim.opt.autocomplete = true
 -- show asap
@@ -13,3 +19,8 @@ vim.opt.autocompletetimeout = 0
 vim.opt.completeopt:append("menuone,noinsert,preinsert,fuzzy,preview")
 -- no timeout
 vim.opt.completetimeout = 0
+
+
+-- shows both the function name and the function decleration - 2 separate rows
+-- This is only for tags based intellisense! With it off, it is inert (you will want to turn it off when using an LSP to avoid dupes of entries anyway)
+vim.opt.showfulltag = true

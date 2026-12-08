@@ -1,12 +1,8 @@
 -- Custom Keymaps
 
 
+-- horizontal scroll
 
-
--- Keybind Behavioral Settings
-
--- h/l wrap to next line if at beginning/end end of the line
-vim.opt.whichwrap:append("h,l")
 
 -- Default nvim intellisense popup (pluins often have their own settings) ==> Insert mode: remap <Tab>. The function's return value is the key sequence Neovim runs (expr = true).
 vim.keymap.set('i', '<Tab>', function()
