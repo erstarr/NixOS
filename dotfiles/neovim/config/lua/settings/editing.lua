@@ -23,11 +23,6 @@ vim.opt.breakindent = true
 -- wrap lines
 vim.opt.wrap = true
 
--- Add showbreak char(s) on the leftmost of the wrapped line
-vim.opt.showbreak = "↪ "
--- Display the 'showbreak' value before applying the additional indent.
-vim.opt.breakindentopt = "sbr"
-
 
 -- when you start a new line (for example, pressing Enter).
 -- The new line copies whatever characters the existing line used for its indent, and expandtab has no effect on them, so a Tab stays a Tab.

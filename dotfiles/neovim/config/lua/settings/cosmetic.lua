@@ -31,7 +31,6 @@ vim.opt.pummaxwidth = 0
 
 vim.opt.ruler = true
 
-
 -- Show (partial) command in the last line of the screen.
 vim.opt.showcmd = true
 -- This option can be used to display the (partially) entered command in another location
@@ -56,7 +55,31 @@ vim.opt.splitright = true
 
 
 
--- statuscolumn
--- vim.opt.statuscolumn = ""
 
+-- Add showbreak char(s) on the leftmost of the wrapped line (statuscolumn handles this!)
+vim.opt.showbreak = ""
+-- Display the 'showbreak' value before applying the additional indent.
+vim.opt.breakindentopt = "sbr"
 
+-- narrow column at the left of the window that shows where folds are
+vim.opt.foldcolumn = "auto"
+vim.opt.fillchars:append({
+  foldopen  = "\u{eab4}", -- nf-cod-chevron_down
+  foldclose = "\u{eab6}", -- nf-cod-chevron_right
+  foldsep   = " ",
+  foldinner = " ",
+})
+
+-- statuscolumn: the area left of the text, drawn once per screen row (wrapped rows too).
+-- Uses 'statusline' syntax. Left to right:
+--   %s             sign column (diagnostics, git, breakpoints)
+--   %l             line number; follows 'number'/'relativenumber'
+--                  (hybrid: current line's number left-aligned, others relative and right-aligned)
+--   %=             right-aligns everything after it
+--   %{...}         wrap marker: v:virtnum is > 0 only on the wrapped part of a line,
+--                  so ↪ shows on wrapped rows and nothing on the real line
+--   %C             fold column, 'foldcolumn' cells wide, empty when there is no fold;
+--                  icons come from 'fillchars' (foldopen/foldclose/foldsep/foldinner)
+--   trailing space gap between the column and the text
+-- Keep 'showbreak' empty, otherwise the wrap marker is also drawn inside the text.
+vim.opt.statuscolumn = "%s%l%=%{v:virtnum > 0 ? '↪' : ''}%C "
